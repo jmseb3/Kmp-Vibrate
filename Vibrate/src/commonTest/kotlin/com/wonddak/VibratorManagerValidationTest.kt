@@ -1,12 +1,31 @@
+@file:Suppress("DEPRECATION") // Keep coverage for the legacy pattern API.
+
 package com.wonddak
 
+import com.wonddak.internal.flattenPatternTimings
+import com.wonddak.internal.normalizeDurationMillis
+import com.wonddak.internal.normalizePatternTimings
+import com.wonddak.internal.normalizeStrength
 import com.wonddak.model.VibratePattern
+import com.wonddak.model.VibrationSegment
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
+import kotlin.time.Duration.Companion.milliseconds
 
 class VibratorManagerValidationTest {
+
+    @Test
+    fun capabilitiesMatchSupportAndDoNotAdvertiseStrengthOnUnsupportedTargets() {
+        val capabilities = VibratorManager.capabilities()
+
+        assertEquals(VibratorManager.isSupported(), capabilities.isSupported)
+        if (!capabilities.isSupported) {
+            assertFalse(capabilities.supportsAmplitudeControl)
+        }
+    }
 
     @Test
     fun normalizeDurationRejectsNonPositiveValues() {
@@ -35,6 +54,14 @@ class VibratorManagerValidationTest {
     fun vibrationPresetExposesTimingsAndDuration() {
         assertEquals(listOf(0L, 25L, 45L, 25L), VibrationPreset.DoubleClick.timings)
         assertEquals(95L, VibrationPreset.DoubleClick.durationMillis)
+        assertEquals(
+            listOf(VibrationSegment(25.milliseconds), VibrationSegment(25.milliseconds, delay = 45.milliseconds)),
+            VibrationPreset.DoubleClick.segments
+        )
+        assertEquals(
+            listOf(VibratePattern(0, 25), VibratePattern(45, 25)),
+            VibrationPreset.DoubleClick.patterns
+        )
     }
 
     @Test

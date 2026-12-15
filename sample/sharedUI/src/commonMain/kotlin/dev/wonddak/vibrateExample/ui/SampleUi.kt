@@ -1,4 +1,4 @@
-package dev.wonddak.vibrateExample
+package dev.wonddak.vibrateExample.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -63,7 +63,7 @@ fun SupportBanner(supported: Boolean) {
     val accentColor = if (supported) Color(0xFF1E8E3E) else Color(0xFFC62828)
     val statusText = if (supported) "Supported" else "Unsupported"
     val detailText = if (supported) {
-        "This target can vibrate and play haptic patterns."
+        "This target exposes vibration support."
     } else {
         "This target does not expose vibration support."
     }
