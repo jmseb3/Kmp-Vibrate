@@ -5,6 +5,7 @@
 Kotlin Multiplatform utility library for vibrate📱!
 
 ![Maven Central Version](https://img.shields.io/maven-central/v/io.github.jmseb3/vibrate)
+![Scarf Badfge](https://api.scarf.sh/v2/packages/Jmseb3/32aab44e-7fa1-4321-b411-5ada695ad67f/downloads-badge)
 
 ## How to Install
 
